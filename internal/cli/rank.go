@@ -36,11 +36,19 @@ func newRankCmd() *cobra.Command {
 			}
 
 			if len(items) == 0 {
-				fmt.Println("未获取到排行数据")
+				if jsonOutput {
+					printJSON([]interface{}{})
+				} else {
+					fmt.Println("未获取到排行数据")
+				}
 				return
 			}
 
-			printRankTable(items)
+			if jsonOutput {
+				printJSON(items)
+			} else {
+				printRankTable(items)
+			}
 		},
 	}
 

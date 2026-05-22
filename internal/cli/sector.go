@@ -30,16 +30,23 @@ func newSectorCmd() *cobra.Command {
 			}
 
 			if len(sectors) == 0 {
-				fmt.Println("未获取到板块数据")
+				if jsonOutput {
+					printJSON([]interface{}{})
+				} else {
+					fmt.Println("未获取到板块数据")
+				}
 				return
 			}
 
-			// 按涨跌幅排序
 			sort.Slice(sectors, func(i, j int) bool {
 				return sectors[i].ChangePct > sectors[j].ChangePct
 			})
 
-			printSectorTable(sectors)
+			if jsonOutput {
+				printJSON(sectors)
+			} else {
+				printSectorTable(sectors)
+			}
 		},
 	}
 

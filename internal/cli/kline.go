@@ -36,11 +36,19 @@ func newKLineCmd() *cobra.Command {
 			}
 
 			if len(klines) == 0 {
-				fmt.Println("未获取到K线数据")
+				if jsonOutput {
+					printJSON([]interface{}{})
+				} else {
+					fmt.Println("未获取到K线数据")
+				}
 				return
 			}
 
-			printKLineTable(klines)
+			if jsonOutput {
+				printJSON(klines)
+			} else {
+				printKLineTable(klines)
+			}
 		},
 	}
 

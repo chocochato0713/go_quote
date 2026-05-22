@@ -23,11 +23,19 @@ func newQuoteCmd() *cobra.Command {
 			}
 
 			if len(quotes) == 0 {
-				fmt.Println("未获取到行情数据")
+				if jsonOutput {
+					printJSON([]interface{}{})
+				} else {
+					fmt.Println("未获取到行情数据")
+				}
 				return
 			}
 
-			printQuoteTable(quotes)
+			if jsonOutput {
+				printJSON(quotes)
+			} else {
+				printQuoteTable(quotes)
+			}
 		},
 	}
 }

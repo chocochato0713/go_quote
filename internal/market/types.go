@@ -8,29 +8,29 @@ import (
 
 // Quote 实时行情
 type Quote struct {
-	Code         string  // 股票代码
-	Name         string  // 股票名称
-	CurrentPrice float64 // 当前价
-	OpenPrice    float64 // 开盘价
-	PrevClose    float64 // 昨收价
-	HighPrice    float64 // 最高价
-	LowPrice     float64 // 最低价
-	Volume       int64   // 成交量(股)
-	Amount       float64 // 成交额
-	Change       float64 // 涨跌额
-	ChangePct    float64 // 涨跌幅(%)
-	Time         string  // 行情时间
-	Market       string  // 市场: a/hk/us
+	Code         string  `json:"code"`          // 股票代码
+	Name         string  `json:"name"`          // 股票名称
+	CurrentPrice float64 `json:"current_price"` // 当前价
+	OpenPrice    float64 `json:"open_price"`    // 开盘价
+	PrevClose    float64 `json:"prev_close"`    // 昨收价
+	HighPrice    float64 `json:"high_price"`    // 最高价
+	LowPrice     float64 `json:"low_price"`     // 最低价
+	Volume       int64   `json:"volume"`        // 成交量(股)
+	Amount       float64 `json:"amount"`        // 成交额
+	Change       float64 `json:"change"`        // 涨跌额
+	ChangePct    float64 `json:"change_pct"`    // 涨跌幅(%)
+	Time         string  `json:"time"`          // 行情时间
+	Market       string  `json:"market"`        // 市场: a/hk/us
 }
 
 // KLine K线数据
 type KLine struct {
-	Date   string  // 日期
-	Open   float64 // 开盘价
-	Close  float64 // 收盘价
-	High   float64 // 最高价
-	Low    float64 // 最低价
-	Volume int64   // 成交量
+	Date   string  `json:"date"`   // 日期
+	Open   float64 `json:"open"`   // 开盘价
+	Close  float64 `json:"close"`  // 收盘价
+	High   float64 `json:"high"`   // 最高价
+	Low    float64 `json:"low"`    // 最低价
+	Volume int64   `json:"volume"` // 成交量
 }
 
 // KLineType K线类型
@@ -44,12 +44,12 @@ const (
 
 // Sector 板块行情
 type Sector struct {
-	Code      string  // 板块代码
-	Name      string  // 板块名称
-	ChangePct float64 // 涨跌幅
-	LeadStock string  // 领涨股
-	Volume    int64   // 成交量
-	Amount    float64 // 成交额
+	Code      string  `json:"code"`       // 板块代码
+	Name      string  `json:"name"`       // 板块名称
+	ChangePct float64 `json:"change_pct"` // 涨跌幅
+	LeadStock string  `json:"lead_stock"` // 领涨股
+	Volume    int64   `json:"volume"`     // 成交量
+	Amount    float64 `json:"amount"`     // 成交额
 }
 
 // SectorType 板块类型
@@ -62,13 +62,13 @@ const (
 
 // RankItem 排行项
 type RankItem struct {
-	Code      string  // 股票代码
-	Name      string  // 股票名称
-	Price     float64 // 当前价
-	ChangePct float64 // 涨跌幅
-	Volume    int64   // 成交量
-	Amount    float64 // 成交额
-	Turnover  float64 // 换手率
+	Code      string  `json:"code"`       // 股票代码
+	Name      string  `json:"name"`       // 股票名称
+	Price     float64 `json:"price"`      // 当前价
+	ChangePct float64 `json:"change_pct"` // 涨跌幅
+	Volume    int64   `json:"volume"`     // 成交量
+	Amount    float64 `json:"amount"`     // 成交额
+	Turnover  float64 `json:"turnover"`   // 换手率
 }
 
 // RankType 排行类型
