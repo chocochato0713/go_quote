@@ -5,7 +5,7 @@ import (
 	"os"
 	"sort"
 
-	"finclaw/internal/market"
+	"go_quote/internal/market"
 
 	"github.com/spf13/cobra"
 )
@@ -16,7 +16,7 @@ func newSectorCmd() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "sector",
 		Short: "查询板块行情",
-		Long:  "查询行业板块或概念板块行情。\n示例: finclaw sector -t concept",
+		Long:  "查询行业板块或概念板块行情。\n示例: go_quote sector -t concept",
 		Run: func(cmd *cobra.Command, args []string) {
 			st := market.SectorIndustry
 			if sectorType == "concept" || sectorType == "c" {

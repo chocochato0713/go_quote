@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"os"
 
-	"finclaw/internal/market"
+	"go_quote/internal/market"
 
 	"github.com/spf13/cobra"
 )
@@ -16,7 +16,7 @@ func newKLineCmd() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "kline <code>",
 		Short: "查询K线数据",
-		Long:  "查询股票K线数据，支持日K、周K、月K。\n示例: finclaw kline sh600000 -t weekly -n 30",
+		Long:  "查询股票K线数据，支持日K、周K、月K。\n示例: go_quote kline sh600000 -t weekly -n 30",
 		Args:  cobra.ExactArgs(1),
 		Run: func(cmd *cobra.Command, args []string) {
 			code := args[0]

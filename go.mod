@@ -1,4 +1,4 @@
-module finclaw
+module go_quote
 
 go 1.26.1
 

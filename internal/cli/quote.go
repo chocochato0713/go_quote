@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"os"
 
-	"finclaw/internal/market"
+	"go_quote/internal/market"
 
 	"github.com/spf13/cobra"
 )
@@ -13,7 +13,7 @@ func newQuoteCmd() *cobra.Command {
 	return &cobra.Command{
 		Use:   "quote <codes...>",
 		Short: "查询股票实时行情",
-		Long:  "查询股票实时行情，支持多只股票同时查询。\n支持市场: A股(sh/sz前缀)、港股(hk前缀)、美股(us前缀)\n示例: finclaw quote sh600000 sz000001 hk00700 usAAPL",
+		Long:  "查询股票实时行情，支持多只股票同时查询。\n支持市场: A股(sh/sz前缀)、港股(hk前缀)、美股(us前缀)\n示例: go_quote quote sh600000 sz000001 hk00700 usAAPL",
 		Args:  cobra.MinimumNArgs(1),
 		Run: func(cmd *cobra.Command, args []string) {
 			quotes, err := svc.GetQuotes(args)

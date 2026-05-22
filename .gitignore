@@ -1,6 +1,6 @@
 # Binaries
-finclaw
-finclaw.exe
+go_quote
+go_quote.exe
 *.exe
 
 # Claude Code

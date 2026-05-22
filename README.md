@@ -1,11 +1,11 @@
-# finclaw
+# go_quote
 
 金融行情数据获取工具，支持 A股、港股、美股全市场行情数据查询，多数据源容错，提供 Go SDK 和 CLI 两种使用方式。
 
 ## 项目结构
 
 ```
-finclaw/
+go_quote/
 ├── cmd/finclaw/main.go          # CLI 入口
 ├── internal/
 │   ├── market/
@@ -166,16 +166,16 @@ type RankItem struct {
 ### 构建
 
 ```bash
-go build -o finclaw ./cmd/finclaw/
+go build -o go_quote ./cmd/finclaw/
 ```
 
 ### 命令总览
 
 ```
-finclaw quote  <codes...>           查询实时行情
-finclaw kline   <code>              查询K线数据
-finclaw sector                     查询板块行情
-finclaw rank                       查询排行榜
+go_quote quote  <codes...>           查询实时行情
+go_quote kline   <code>              查询K线数据
+go_quote sector                     查询板块行情
+go_quote rank                       查询排行榜
 ```
 
 ### quote — 实时行情
@@ -184,13 +184,13 @@ finclaw rank                       查询排行榜
 
 ```bash
 # A股
-finclaw quote sh600000
+go_quote quote sh600000
 
 # 多只A股
-finclaw quote sh600000 sz000001
+go_quote quote sh600000 sz000001
 
 # 跨市场
-finclaw quote sh600000 hk00700 usAAPL
+go_quote quote sh600000 hk00700 usAAPL
 ```
 
 输出字段：代码、名称、当前价、涨跌额、涨跌幅、昨收、成交量、成交额、时间。涨红跌绿颜色标记。
@@ -201,13 +201,13 @@ finclaw quote sh600000 hk00700 usAAPL
 
 ```bash
 # 日K线，默认20条
-finclaw kline sh600000
+go_quote kline sh600000
 
 # 周K线，30条
-finclaw kline sh600000 -t weekly -n 30
+go_quote kline sh600000 -t weekly -n 30
 
 # 月K线
-finclaw kline sh600000 -t monthly
+go_quote kline sh600000 -t monthly
 ```
 
 | 参数 | 简写 | 默认值 | 说明 |
@@ -221,10 +221,10 @@ finclaw kline sh600000 -t monthly
 
 ```bash
 # 行业板块（默认）
-finclaw sector
+go_quote sector
 
 # 概念板块
-finclaw sector -t concept
+go_quote sector -t concept
 ```
 
 | 参数 | 简写 | 默认值 | 说明 |
@@ -239,16 +239,16 @@ finclaw sector -t concept
 
 ```bash
 # 涨幅排行，沪市，前10名
-finclaw rank
+go_quote rank
 
 # 跌幅排行，深市，前20名
-finclaw rank -t fall -m sz -n 20
+go_quote rank -t fall -m sz -n 20
 
 # 成交量排行
-finclaw rank -t volume
+go_quote rank -t volume
 
 # 换手率排行
-finclaw rank -t turnover
+go_quote rank -t turnover
 ```
 
 | 参数 | 简写 | 默认值 | 说明 |
@@ -261,7 +261,7 @@ finclaw rank -t turnover
 
 ## Go SDK 使用（其他 Agent / 模块集成指南）
 
-finclaw 的 `internal/market` 包可作为 Go SDK 被其他模块或 Agent 直接引用，无需通过 CLI。
+go_quote 的 `internal/market` 包可作为 Go SDK 被其他模块或 Agent 直接引用，无需通过 CLI。
 
 ### 快速集成
 
@@ -272,7 +272,7 @@ import (
     "fmt"
     "log"
 
-    "finclaw/internal/market"
+    "go_quote/internal/market"
 )
 
 func main() {
@@ -435,10 +435,10 @@ market.FormatAmount(28540000)    // → "2854.00万"
 
 **模式一：直接 SDK 调用**
 
-适用于与 finclaw 在同一进程的 Agent，直接 import 包调用：
+适用于与 go_quote 在同一进程的 Agent，直接 import 包调用：
 
 ```go
-import "finclaw/internal/market"
+import "go_quote/internal/market"
 
 func HandleMarketQuery(query string) string {
     svc := market.NewMarketService()
@@ -457,14 +457,14 @@ func HandleMarketQuery(query string) string {
 ```go
 func QueryQuotes(codes []string) (string, error) {
     args := append([]string{"quote"}, codes...)
-    out, err := exec.Command("./finclaw", args...).Output()
+    out, err := exec.Command("./go_quote", args...).Output()
     return string(out), err
 }
 ```
 
 **模式三：HTTP 服务封装（推荐用于多 Agent 协作）**
 
-将 finclaw 封装为 HTTP API 服务，供多个 Agent 通过网络调用：
+将 go_quote 封装为 HTTP API 服务，供多个 Agent 通过网络调用：
 
 ```go
 package main
@@ -474,7 +474,7 @@ import (
     "net/http"
     "strings"
 
-    "finclaw/internal/market"
+    "go_quote/internal/market"
 )
 
 var svc = market.NewMarketService()
@@ -529,20 +529,20 @@ GET /api/kline?code=sh600000&type=daily&count=20
 
 ```bash
 # 构建
-go build -o finclaw ./cmd/finclaw/
+go build -o go_quote ./cmd/finclaw/
 
 # 查看帮助
-./finclaw --help
+./go_quote --help
 
 # 查询行情
-./finclaw quote sh600000
+./go_quote quote sh600000
 
 # 查询K线
-./finclaw kline sh600000 -t daily -n 10
+./go_quote kline sh600000 -t daily -n 10
 
 # 查询板块
-./finclaw sector -t industry
+./go_quote sector -t industry
 
 # 查询排行
-./finclaw rank -t rise -m sh -n 10
+./go_quote rank -t rise -m sh -n 10
 ```

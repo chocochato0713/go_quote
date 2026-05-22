@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"os"
 
-	"finclaw/internal/market"
+	"go_quote/internal/market"
 
 	"github.com/spf13/cobra"
 )
@@ -17,7 +17,7 @@ func newRankCmd() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "rank",
 		Short: "查询股票排行榜",
-		Long:  "查询涨幅、跌幅、成交量、换手率排行榜。\n示例: finclaw rank -t rise -m sh -n 20",
+		Long:  "查询涨幅、跌幅、成交量、换手率排行榜。\n示例: go_quote rank -t rise -m sh -n 20",
 		Run: func(cmd *cobra.Command, args []string) {
 			rt := market.RankRise
 			switch rankType {

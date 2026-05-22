@@ -3,7 +3,7 @@ package cli
 import (
 	"fmt"
 
-	"finclaw/internal/market"
+	"go_quote/internal/market"
 
 	"github.com/spf13/cobra"
 )
@@ -14,9 +14,9 @@ func NewRootCmd(service *market.MarketService) *cobra.Command {
 	svc = service
 
 	rootCmd := &cobra.Command{
-		Use:   "finclaw",
-		Short: "finclaw - 金融行情CLI工具",
-		Long:  "finclaw 是一个金融行情数据获取工具，支持A股、港股、美股实时行情、K线、板块和排行数据查询。",
+		Use:   "go_quote",
+		Short: "go_quote - 金融行情CLI工具",
+		Long:  "go_quote 是一个金融行情数据获取工具，支持A股、港股、美股实时行情、K线、板块和排行数据查询。",
 	}
 
 	rootCmd.AddCommand(newQuoteCmd())
